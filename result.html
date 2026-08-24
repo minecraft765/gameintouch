@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Result • Computer Battle</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="card result">
+
+            <div class="trophy">
+                🏆
+            </div>
+
+
+            <div class="eyebrow">
+                GAME COMPLETE
+            </div>
+
+
+            <h1>
+                จบการแข่งขัน!
+            </h1>
+
+            <p id="name">
+                เก่งมาก!
+            </p>
+
+            <div class="final-score">
+
+                <span>
+        คะแนนของคุณ
+      </span>
+
+                <strong id="score">
+        0
+      </strong>
+
+                <small>
+        คะแนน
+      </small>
+
+            </div>
+
+            <div class="rankings">
+
+                <h3>
+                    🏅 ตารางคะแนน
+                </h3>
+
+                <div class="rank first">
+
+                    <span>
+          🥇
+        </span>
+
+                    <b id="n">
+          Player
+        </b>
+
+                    <strong id="s">
+          0
+        </strong>
+
+                </div>
+
+                <div class="rank">
+
+                    <span>
+          🥈
+        </span>
+
+                    <b>
+          QuizBot
+        </b>
+
+                    <strong>
+          0
+        </strong>
+
+                </div>
+
+                <div class="rank">
+
+                    <span>
+          🥉
+        </span>
+
+                    <b>
+          Player
+        </b>
+
+                    <strong>
+          0
+        </strong>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <button class="primary" onclick="playAgain()">
+
+        🔄 เล่นอีกครั้ง
+
+      </button>
+
+
+                <button class="secondary" onclick="goHome()">
+
+        🏠 หน้าแรก
+
+      </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        const playerName =
+            localStorage.getItem("cb_name") ||
+            "Player";
+
+
+        const playerScore =
+            sessionStorage.getItem("cb_score") ||
+            "0";
+
+
+        document.querySelector("#name")
+            .textContent =
+            `เก่งมาก ${playerName}! 🎉`;
+
+
+        document.querySelector("#score")
+            .textContent =
+            playerScore;
+
+
+        document.querySelector("#n")
+            .textContent =
+            playerName;
+
+
+        document.querySelector("#s")
+            .textContent =
+            playerScore;
+
+
+        function playAgain() {
+
+            location.href =
+                "game.html";
+
+        }
+
+
+        function goHome() {
+
+            location.href =
+                "index.html";
+
+        }
+    </script>
+
+</body>
+
+</html>

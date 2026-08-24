@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lobby • Computer Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="topbar">
+            <a href="index.html" class="back">← หน้าแรก</a>
+
+            <div class="room-pill">
+                ห้อง <b id="room"></b>
+            </div>
+        </section>
+
+        <section class="card lobby">
+
+            <div class="lobby-head">
+
+                <div>
+                    <div class="eyebrow">WAITING ROOM</div>
+
+                    <h1>🏠 ห้องรอการแข่งขัน</h1>
+
+                    <p>
+                        เปลี่ยนชื่อตัวละครของคุณก่อนเริ่มเกมได้เลย
+                    </p>
+                </div>
+
+                <div class="ready">
+                    🟢 พร้อม
+                </div>
+
+            </div>
+
+
+            <!-- ตัวละครและผู้เล่น -->
+            <div class="character-grid">
+
+                <!-- ตัวละครของเรา -->
+                <article class="character-card">
+
+                    <div id="avatar" class="avatar">
+                        🧑‍💻
+                    </div>
+
+                    <div class="char-name" id="displayName">
+                        Player
+                    </div>
+
+                    <div class="muted">
+                        ผู้เล่นของคุณ
+                    </div>
+
+                    <button class="secondary" id="editBtn">
+          ✏️ เปลี่ยนชื่อตัวละคร
+        </button>
+
+                </article>
+
+
+                <!-- รายชื่อผู้เล่น -->
+                <article class="players-card">
+
+                    <h3>👥 ผู้เล่นในห้อง</h3>
+
+                    <div id="players"></div>
+
+                    <div class="room-info">
+
+                        <span>รหัสห้อง</span>
+
+                        <strong id="room2"></strong>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- แผงเปลี่ยนชื่อ -->
+            <div id="editPanel" class="edit-panel hidden">
+
+                <label>
+        ชื่อใหม่ของตัวละคร
+      </label>
+
+                <div class="edit-row">
+
+                    <input id="newName" maxlength="16" placeholder="พิมพ์ชื่อใหม่...">
+
+                    <button class="primary" id="saveName">
+          💾 บันทึก
+        </button>
+
+                </div>
+
+                <small>
+        2–16 ตัวอักษร
+        • ชื่อนี้จะใช้ในเกมและหน้าคะแนน
+      </small>
+
+            </div>
+
+
+            <!-- ปุ่มด้านล่าง -->
+            <div class="lobby-actions">
+
+                <button class="secondary" id="copyBtn">
+        📋 คัดลอกรหัสห้อง
+      </button>
+
+                <button class="primary" id="startBtn">
+        🚀 เริ่มเกม
+      </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        const room =
+            sessionStorage.getItem('cb_room') || 'CB0000';
+
+        let name =
+            localStorage.getItem('cb_name') || 'Player';
+
+
+        const $ = selector =>
+            document.querySelector(selector);
+
+        $('#room').textContent = room;
+        $('#room2').textContent = room;
+
+        $('#displayName').textContent = name;
+        $('#newName').value = name;
+
+
+        // Avatar
+        const avatars = [
+            '🧑‍💻',
+            '👨‍💻',
+            '👩‍💻',
+            '🤖',
+            '🧙‍♂️',
+            '🚀'
+        ];
+
+        $('#avatar').textContent =
+            avatars[Math.floor(Math.random() * avatars.length)];
+
+        function renderPlayers() {
+
+            $('#players').innerHTML = `
+
+    <div class="player">
+
+      <span>
+        ${$('#avatar').textContent}
+      </span>
+
+      <b>
+        ${name}
+      </b>
+
+      <em>
+        คุณ
+      </em>
+
+    </div>
+
+
+    <div class="player ghost">
+
+      <span>
+        🤖
+      </span>
+
+      <b>
+        QuizBot
+      </b>
+
+      <em>
+        พร้อม
+      </em>
+
+    </div>
+
+  `;
+
+        }
+
+        renderPlayers();
+
+        $('#editBtn').onclick = () => {
+
+            $('#editPanel').classList.toggle('hidden');
+
+        };
+
+        $('#saveName').onclick = () => {
+
+            const newName =
+                $('#newName').value.trim();
+
+            if (
+                newName.length < 2 ||
+                newName.length > 16
+            ) {
+
+                alert(
+                    'ชื่อจะต้องมี 2–16 ตัวอักษร'
+                );
+
+                return;
+
+            }
+
+            name = newName;
+
+            localStorage.setItem(
+                'cb_name',
+                name
+            );
+
+            $('#displayName').textContent = name;
+
+            $('#editPanel')
+                .classList
+                .add('hidden');
+
+            renderPlayers();
+
+        };
+
+        $('#copyBtn').onclick = async() => {
+
+            try {
+
+                await navigator.clipboard.writeText(room);
+
+                $('#copyBtn').textContent =
+                    '✅ คัดลอกแล้ว!';
+
+            } catch (error) {
+
+                alert(
+                    'รหัสห้องคือ ' + room
+                );
+
+            }
+
+        };
+        $('#startBtn').onclick = () => {
+
+            location.href = 'game.html';
+
+        };
+    </script>
+
+</body>
+
+</html>

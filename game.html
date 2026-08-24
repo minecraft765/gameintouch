@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Game • Computer Battle</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container game-wrap">
+
+        <section class="game-head">
+
+            <div>
+
+                <div class="eyebrow">
+                    QUESTION <span id="num">1</span>/10
+                </div>
+
+                <h2>
+                    🧠 Computer Battle
+                </h2>
+
+            </div>
+
+            <div class="score">
+                ⭐ <span id="score">0</span>
+            </div>
+
+        </section>
+
+        <div class="timer">
+            <div id="timerBar"></div>
+        </div>
+
+        <section class="card question">
+
+            <div class="tag" id="tag">
+                พื้นฐาน
+            </div>
+
+            <h1 id="q">
+                กำลังโหลดคำถาม...
+            </h1>
+
+            <div class="answers" id="answers">
+            </div>
+
+            <div class="explain hidden" id="explain">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        const questions = [
+
+            {
+                question: "อุปกรณ์ใดใช้สำหรับป้อนข้อมูลเข้าสู่คอมพิวเตอร์?",
+
+                answers: [
+                    "คีย์บอร์ด",
+                    "จอภาพ",
+                    "ลำโพง",
+                    "โปรเจกเตอร์"
+                ],
+
+                correct: 0,
+                category: "Input"
+            },
+
+
+            {
+                question: "RAM มีหน้าที่หลักอะไร?",
+
+                answers: [
+                    "เก็บข้อมูลถาวร",
+                    "เก็บข้อมูลชั่วคราวขณะทำงาน",
+                    "พิมพ์เอกสาร",
+                    "เชื่อมต่อ Wi-Fi"
+                ],
+
+                correct: 1,
+                category: "ฮาร์ดแวร์"
+            },
+
+
+            {
+                question: "ข้อใดเป็นระบบปฏิบัติการ?",
+
+                answers: [
+                    "Google Chrome",
+                    "YouTube",
+                    "Windows",
+                    "Google"
+                ],
+
+                correct: 2,
+                category: "ซอฟต์แวร์"
+            },
+
+
+            {
+                question: "CPU เปรียบได้กับส่วนใดของคอมพิวเตอร์?",
+
+                answers: [
+                    "สมอง",
+                    "หูฟัง",
+                    "โต๊ะ",
+                    "สายไฟ"
+                ],
+
+                correct: 0,
+                category: "ฮาร์ดแวร์"
+            },
+
+
+            {
+                question: "ไฟล์รูปภาพมักใช้นามสกุลใด?",
+
+                answers: [
+                    ".jpg",
+                    ".exe",
+                    ".html.exe",
+                    ".bat"
+                ],
+
+                correct: 0,
+                category: "ไฟล์"
+            },
+
+
+            {
+                question: "ข้อใดเป็นเว็บเบราว์เซอร์?",
+
+                answers: [
+                    "Windows",
+                    "Chrome",
+                    "RAM",
+                    "CPU"
+                ],
+
+                correct: 1,
+                category: "อินเทอร์เน็ต"
+            },
+
+
+            {
+                question: "รหัสผ่านที่ปลอดภัยควรเป็นอย่างไร?",
+
+                answers: [
+                    "123456",
+                    "ชื่อเล่นอย่างเดียว",
+                    "ยาวและผสมหลายชนิดของตัวอักษร",
+                    "password"
+                ],
+
+                correct: 2,
+                category: "ความปลอดภัย"
+            },
+
+
+            {
+                question: "คำว่า Wi-Fi เกี่ยวข้องกับอะไร?",
+
+                answers: [
+                    "การเชื่อมต่อเครือข่ายไร้สาย",
+                    "การพิมพ์",
+                    "การ์ดจอ",
+                    "ระบบเสียง"
+                ],
+
+                correct: 0,
+                category: "เครือข่าย"
+            },
+
+
+            {
+                question: "HTML ใช้ทำอะไรเป็นหลัก?",
+
+                answers: [
+                    "สร้างโครงสร้างเว็บไซต์",
+                    "ตัดต่อเสียง",
+                    "เพิ่ม RAM",
+                    "สแกนไวรัส"
+                ],
+
+                correct: 0,
+                category: "เว็บไซต์"
+            },
+
+
+            {
+                question: "ข้อใดเป็นข้อมูลส่วนบุคคลที่ควรระวัง?",
+
+                answers: [
+                    "สีที่ชอบ",
+                    "เลขบัตรประชาชน",
+                    "เกมที่ชอบ",
+                    "เพลงที่ฟัง"
+                ],
+
+                correct: 1,
+                category: "ความปลอดภัย"
+            }
+
+        ];
+
+
+        let currentQuestion = 0;
+
+        let score = 0;
+
+        let timeLeft = 15;
+
+        let locked = false;
+
+        let timer;
+
+
+
+        const $ = selector =>
+            document.querySelector(selector);
+
+
+
+        function loadQuestion() {
+
+            locked = false;
+
+            timeLeft = 15;
+
+
+            const question =
+                questions[currentQuestion];
+
+
+            $("#num").textContent =
+                currentQuestion + 1;
+
+
+            $("#q").textContent =
+                question.question;
+
+
+            $("#tag").textContent =
+                question.category;
+
+
+            $("#answers").innerHTML =
+                question.answers
+                .map((answer, index) => {
+
+                    return `
+
+          <button
+            onclick="answerQuestion(${index})">
+
+            <span>
+              ${"ABCD"[index]}
+            </span>
+
+            ${answer}
+
+          </button>
+
+        `;
+
+                })
+                .join("");
+
+
+            $("#explain")
+                .classList
+                .add("hidden");
+
+
+            clearInterval(timer);
+
+            updateTimer();
+
+
+            timer = setInterval(() => {
+
+                timeLeft--;
+
+                updateTimer();
+
+
+                if (timeLeft <= 0) {
+
+                    clearInterval(timer);
+
+                    answerQuestion(-1);
+
+                }
+
+            }, 1000);
+
+        }
+
+
+
+        function updateTimer() {
+
+            const percentage =
+                (timeLeft / 15) * 100;
+
+
+            $("#timerBar").style.width =
+                percentage + "%";
+
+        }
+
+
+        function answerQuestion(selected) {
+
+            if (locked) return;
+
+            locked = true;
+
+            clearInterval(timer);
+
+
+            const question =
+                questions[currentQuestion];
+
+
+            const correct =
+                selected === question.correct;
+
+
+            const buttons =
+                document.querySelectorAll(
+                    ".answers button"
+                );
+
+
+
+            buttons.forEach(
+                (button, index) => {
+
+                    button.disabled = true;
+
+
+                    if (
+                        index === question.correct
+                    ) {
+
+                        button.classList.add(
+                            "correct"
+                        );
+
+                    }
+
+
+                    if (
+                        index === selected &&
+                        !correct
+                    ) {
+
+                        button.classList.add(
+                            "wrong"
+                        );
+
+                    }
+
+                }
+            );
+
+
+            let gained = 0;
+
+
+            if (correct) {
+
+                gained =
+                    100 + (timeLeft * 5);
+
+                score += gained;
+
+            }
+
+
+            $("#score").textContent =
+                score;
+
+
+            if (correct) {
+
+                $("#explain").textContent =
+                    `✅ ถูกต้อง! +${gained} คะแนน`;
+
+            } else if (selected === -1) {
+
+                $("#explain").textContent =
+                    `⏰ หมดเวลา! คำตอบคือ ${question.answers[question.correct]}`;
+
+            } else {
+
+                $("#explain").textContent =
+                    `❌ ยังไม่ถูก! คำตอบคือ ${question.answers[question.correct]}`;
+
+            }
+
+
+            $("#explain")
+                .classList
+                .remove("hidden");
+
+
+            setTimeout(() => {
+
+                currentQuestion++;
+
+
+                if (
+                    currentQuestion >=
+                    questions.length
+                ) {
+
+                    sessionStorage.setItem(
+                        "cb_score",
+                        score
+                    );
+
+
+                    location.href =
+                        "result.html";
+
+
+                    return;
+
+                }
+
+
+                /* โหลดคำถามใหม่ */
+
+                loadQuestion();
+
+            }, 1200);
+
+        }
+
+
+        loadQuestion();
+    </script>
+
+</body>
+
+</html>
